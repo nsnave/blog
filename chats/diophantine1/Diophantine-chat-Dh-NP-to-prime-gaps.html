@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Diophantine chat Dh NP to prime gaps</title>
+    <link rel="stylesheet" type="text/css" href="../../css/main.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/post-columns.css" />
+    <!-- Google tag (gtag.js) -->
+<script
+  async
+  src="https://www.googletagmanager.com/gtag/js?id=G-E0MC4XFWK3"
+></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+
+  gtag("config", "G-E0MC4XFWK3");
+</script>
+
+<!-- Katex -->
+<link rel="stylesheet" href="/katex.min.css" />
+<script defer src="/katex.min.js"></script>
+<script
+  defer
+  src="/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body);"
+></script>
+
+<!-- RSS -->
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title="RSS Feed"
+  href="/rss.xml"
+/>
+
+    <style>
+      .chat li,
+      .chat th,
+      .chat td {
+        font-family: cm-serif, "Times New Roman", Times, serif;
+      }
+      .chat blockquote {
+        margin: 1em 0;
+        padding: 0 1em;
+        border-left: 3px solid lightgray;
+      }
+      .chat pre {
+        background: #f6f6f6;
+        padding: 10px 12px;
+        overflow-x: auto;
+      }
+      .chat code {
+        font-family: Menlo, Consolas, monospace;
+        font-size: 0.9em;
+      }
+      .chat p code,
+      .chat li code,
+      .chat td code {
+        background: #f1f1f1;
+        padding: 1px 4px;
+      }
+      .chat .math-display,
+      .chat .table-wrap {
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+      .chat table {
+        border-collapse: collapse;
+        margin: 1em 0;
+      }
+      .chat th,
+      .chat td {
+        border: 1px solid #ddd;
+        padding: 4px 10px;
+      }
+      .chat th {
+        background: #f6f6f6;
+      }
+      .chat img {
+        max-width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+  <div class="main">
+    <div style="display: flex; width: 100%">
+      <table>
+        <tr>
+          <td>
+            <a href="../../" class="title"><h1>Ramblings</h1></a>
+          </td>
+          <td><div style="width: 0px"></div></td>
+          <td>
+            <br />
+            <i
+              >A Blog By
+              <a href="https://www.aidantevans.com">Aidan T. Evans</a></i
+            >
+          </td>
+        </tr>
+      </table>
+    </div>
+    <!--
+    <div style="display: flex; width: 50%; justify-content: right">
+      <table style="height: 100%">
+        <tr>
+          <td>
+            <img style="height: 60px" src="../../media/sleep-logo.png" />
+          </td>
+        </tr>
+      </table>
+    </div>
+    -->
+  </div>
+
+  <div class="bar">
+    <span class="title-span">
+      <a href="../../" class="sp-link" style="">
+        <b>Recent Posts</b>
+      </a>
+    </span>
+    <span class="title-span">
+      <a href="../../selected.html" class="sp-link" style="">
+        <b>Selected Posts</b>
+      </a>
+    </span>
+    <span class="title-span">
+      <a href="../../all.html" class="sp-link" style="">
+        <b>All Posts</b>
+      </a>
+    </span>
+    <span class="title-span">
+      <a href="../../search.html" class="sp-link" style="">
+        <b>Search Posts</b>
+      </a>
+    </span>
+  </div>
+</div>
+
+
+    <div class="row">
+      <div class="sidecolumn">&nbsp;</div>
+
+      <div class="centercolumn">
+        <div class="card">
+          <h2>Diophantine chat Dh NP to prime gaps</h2>
+          <span style="color: dimgray"
+            ><h4>Chat | <a href="Diophantine-chat-Dh-NP-to-prime-gaps.md">View the original Markdown</a></h4></span
+          >
+          <hr />
+          <div class="chat">
+            <h3>User</h3>
+<p>So to confirm, recap what D^h = NP tells us</p>
+<h3>Assistant</h3>
+<p>The claimed result \(\boxed{\mathsf D^h=\mathsf{NP}}\) tells us that <strong>every problem in NP can be represented exactly by a fixed Diophantine equation with polynomial-length witnesses.</strong></p>
+<p>Formally, for every \(K\in\mathsf{NP}\), there exists a fixed polynomial</p>
+<div class="math-display">\[U\in\mathbb Z[X,Z_1,\ldots,Z_m]\]</div>
+<p>and a polynomial \(p\) such that</p>
+<div class="math-display">\[\boxed{
+n\in K
+\iff
+\exists\mathbf z\in\mathbb Z^m:
+U(n,\mathbf z)=0
+}\]</div>
+<p>with the following guarantees.</p>
+<ul>
+<li><strong>Yes instances:</strong> At least one solution satisfies \(\ell(\mathbf z)\leq p(\ell(n))\).</li>
+<li><strong>No instances:</strong> No integer solution exists, regardless of size.</li>
+<li><strong>Fixed dimension:</strong> The number of variables \(m\) is independent of \(n\).</li>
+<li><strong>Fixed degree:</strong> We can additionally reduce \(U\) to a quartic using quadratic decomposition and sums of squares.</li>
+</ul>
+<p>Here \(\ell\) denotes binary bit length.</p>
+<p>Crucially, this includes every problem in \(\mathsf P\), since \(\mathsf P\subseteq\mathsf{NP}\).</p>
+<p><strong>What it doesn't tell us</strong> is how to find those polynomial-length witnesses in polynomial time.</p>
+<p>That distinction is precisely where our discussion connects to \(\mathsf P\) versus \(\mathsf{NP}\).</p>
+<h3>User</h3>
+<p>So can we characterise P as the sets K for which there exists a fixed quartic U and a polynomial time algorithm that actually produces the witness tuple z for every n in K? What would the analog to D^h be for P?</p>
+<h3>Assistant (progress update)</h3>
+<p>The easy direction works by running the witness generator and checking its output. I’ll check the converse carefully, since it needs a way to construct the tuple while still ruling out every integer solution on a no-instance.</p>
+<h3>Assistant (progress update)</h3>
+<p>I found a distinction in Ganz’s preprint that matters here. One theorem rules out every integer root on no-instances. Another gives an efficient way to turn an accepting computation into a witness, but only checks roots inside a specified box. I’m checking whether the construction can give both guarantees at once.</p>
+<h3>Assistant (progress update)</h3>
+<p>I’ve narrowed the integer version to one test case. It’s enough to find a fixed equation for \(x\ge 0\) whose witnesses can be computed in deterministic polynomial time. I also found a simple way to show why any characterization like yours would have to solve that test case.</p>
+<h3>Assistant</h3>
+<p><strong>Yes, that is exactly the natural analogue of \(D^h\) for \(\mathrm P\).</strong> There is, however, a subtlety concerning unrestricted integer solutions that makes proving the equality interesting.</p>
+<h4>1. Define the class \(D^h_{\mathrm{FP}}\)</h4>
+<p>Let's introduce the notation \(D^h_{\mathrm{FP}}\) for the class of sets \(K\subseteq\mathbb N\) for which there exist</p>
+<ul>
+<li>A fixed quartic polynomial \(U\in\mathbb Z[n,z_1,\ldots,z_m]\).</li>
+<li>A deterministic polynomial-time function \(f\colon\mathbb N\to\mathbb Z^m\).</li>
+</ul>
+<p>Such that, for every \(n\),</p>
+<div class="math-display">\[\boxed{
+n\in K
+\iff U(n,f(n))=0
+\iff \exists\mathbf z\in\mathbb Z^m:
+U(n,\mathbf z)=0.
+}\]</div>
+<p>Here, \(\mathrm{FP}\) is the class of functions computable in deterministic polynomial time, measured in the binary length of the input.</p>
+<p>The analogy is particularly clean.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Property</th><th>\(D^h\)</th><th>\(D^h_{\mathrm{FP}}\)</th></tr></thead>
+<tbody>
+<tr><td>Fixed quartic polynomial</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Fixed number of variables</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Polynomial-bit-length witnesses</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Polynomial-time witness verification</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Polynomial-time witness construction</td><td>Not required</td><td>Yes</td></tr>
+<tr><td>No integer solutions on negative instances</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Corresponding complexity class</td><td>\(\mathrm{NP}\)</td><td>Conjecturally \(\mathrm P\)</td></tr>
+</tbody>
+</table>
+</div>
+<h4>2. Can we prove \(D^h_{\mathrm{FP}}=\mathrm P\)?</h4>
+<p>One direction is immediate.</p>
+<div class="math-display">\[\boxed{D^h_{\mathrm{FP}}\subseteq\mathrm P}\]</div>
+<p>Simply compute \(f(n)\), evaluate \(U(n,f(n))\), and accept precisely when the result is zero.</p>
+<p>The interesting direction is</p>
+<div class="math-display">\[\mathrm P\stackrel{?}{\subseteq}D^h_{\mathrm{FP}}.\]</div>
+<p>The recent <a href="https://hexagonmath.org/pdf/2612.01309v1#page=14">Ganz preprint, Theorem 3.6</a>, gives a polynomial-time computable correspondence between accepting computations and Diophantine witnesses <strong>inside a prescribed nonnegative witness box</strong>.</p>
+<p>Applying this to deterministic polynomial-time machines gives the bounded version of your characterization.</p>
+<p>The unrestricted integer version requires an additional argument. The preprint's honest representation theorem and its efficient witness construction theorem provide different guarantees.</p>
+<h4>3. An interesting reduction I found</h4>
+<p>Taking the preprint's constructions as given, I believe we can reduce your entire question to a single, elementary-looking problem.</p>
+<p><strong>Does there exist a fixed polynomial \(H\) such that</strong></p>
+<div class="math-display">\[x\geq 0
+\iff
+\exists\mathbf y\in\mathbb Z^r:
+H(x,\mathbf y)=0,\]</div>
+<p><strong>where a suitable \(\mathbf y\) can be constructed in deterministic polynomial time whenever \(x\geq0\)?</strong></p>
+<h5>Why this is sufficient</h5>
+<p>We could use such a polynomial to enforce nonnegativity and inequalities within the Diophantine simulation of a polynomial-time computation.</p>
+<p>Ganz's <a href="https://hexagonmath.org/pdf/2612.01309v1#page=15">Section 3.1</a> supplies the additional machinery for enforcing the witness bounds internally. Its Pell recurrences and elliptic-curve construction can be computed in polynomial time for the required parameters.</p>
+<p>Finally, quadratic decomposition and summing squares preserve efficient witness construction.</p>
+<h5>Why this is necessary</h5>
+<p>Consider the particularly simple language</p>
+<div class="math-display">\[K_0=\{(4m+1)^2:m\in\mathbb N\}.\]</div>
+<p>Clearly \(K_0\in\mathrm P\), using integer square roots.</p>
+<p>But for every signed integer \(x\),</p>
+<div class="math-display">\[x\geq0
+\iff
+(4x+1)^2\in K_0.\]</div>
+<p>Consequently, if your proposed characterization holds, the polynomial representing \(K_0\) immediately gives us a polynomial-time constructive Diophantine definition of nonnegativity, by substitution.</p>
+<h4>4. Why is nonnegativity difficult?</h4>
+<p>Lagrange's four-square theorem already gives us</p>
+<div class="math-display">\[x\geq0
+\iff
+\exists a,b,c,d\in\mathbb Z:
+x=a^2+b^2+c^2+d^2.\]</div>
+<p>The difficulty is efficiently <strong>finding</strong> those four integers.</p>
+<p>Randomized expected polynomial-time algorithms exist. A general deterministic polynomial-time algorithm is a longstanding unresolved issue in the literature. See <a href="https://www.pollack-math.net/finding4squares.pdf#page=14">Pollack and Treviño, Section 5</a>.</p>
+<p>Fortunately, we could use <em>any</em> suitable polynomial representation of nonnegativity.</p>
+<hr />
+<h4>5. The resulting conjecture</h4>
+<p>I would formulate your proposal as</p>
+<div class="math-display">\[\boxed{
+\begin{aligned}
+\mathrm{NP}&amp;=D^h,\\[4pt]
+\mathrm P&amp;\stackrel{?}{=}D^h_{\mathrm{FP}}.
+\end{aligned}
+}\]</div>
+<p>The first equality is claimed by the recent Yu and Ganz preprints. I have not found a proof of the second equality in its unrestricted integer form.</p>
+<p>If both hold, then we obtain a purely Diophantine reformulation of the P versus NP problem.</p>
+<div class="math-display">\[\boxed{
+\mathrm P=\mathrm{NP}
+\iff
+D^h_{\mathrm{FP}}=D^h.
+}\]</div>
+<p>In words, <strong>does every set admitting a fixed Diophantine representation with polynomially short witnesses also admit a possibly different fixed Diophantine representation with polynomial-time constructible witnesses?</strong></p>
+<p>That is a particularly appealing way of expressing P versus NP in arithmetic.</p>
+<h3>User</h3>
+<p>See if you can prove it</p>
+<h3>Assistant (progress update)</h3>
+<p>I’ll try to prove the unrestricted integer version, starting with the nonnegativity problem. I’ll also check whether the reduction itself leaves any gaps.</p>
+<h3>Assistant (progress update)</h3>
+<p>The usual four-square equation proves that a witness exists. The sticking point is finding one quickly for every input. I’m testing other equations that could certify the sign without requiring that particular decomposition.</p>
+<h3>Assistant (progress update)</h3>
+<p>I checked two shortcuts that seemed promising. Allowing rational squares still leaves a hard search problem, and a divisibility test I tried leads to a Pell equation with no polynomial bound on the witness I need. I’ll keep working on the deterministic case and pin down what can be proved with randomness or advice.</p>
+<h3>Assistant (progress update)</h3>
+<p>I can prove an exact version for zero-error randomized algorithms, assuming the preprint’s construction. I can also cut the deterministic version down to a single explicit language in P. I’ll write up both proofs in Markdown and flag where the remaining assumption enters.</p>
+<h3>Assistant (progress update)</h3>
+<p>I found a way to keep the witness generator deterministic if the tuple can grow by \(O(\log L)\) coordinates, where \(L\) is the input bit length. There’s also a conditional proof with a fixed tuple using a conjectured bound on prime gaps. I’ll include both so the cost of each relaxation is clear.</p>
+<h3>Assistant (progress update)</h3>
+<p>There’s a stronger result for the P versus NP reformulation. I can prove that equivalence directly using a classical NP-complete quadratic equation and a search over witness bits. It doesn’t depend on the recent preprint or on resolving the deterministic sign problem.</p>
+<h3>Assistant</h3>
+<p>I made some substantial progress. <strong>I can prove the P versus NP reformulation unconditionally</strong>, although the proposed characterization of P still has one unresolved step.</p>
+<p><a href="constructive-honest-quartics.html">Download the full mathematical write-up (.md)</a></p>
+<h4>1. An unconditional theorem</h4>
+<p>Using our notation, I can prove that</p>
+<div class="math-display">\[\boxed{
+\mathrm P=\mathrm{NP}
+\iff
+D^h_{\mathrm{FP}}=D^h
+}\]</div>
+<p>This doesn't even require the recent \(D^h=\mathrm{NP}\) result.</p>
+<p><strong>Proof \((\Rightarrow)\).</strong> Suppose \(\mathrm P=\mathrm{NP}\). Given a polynomially bounded Diophantine witness, consider the problem of deciding whether a particular binary prefix can be extended to a valid witness.</p>
+<p>This problem belongs to NP. Consequently, it belongs to P under our assumption.</p>
+<p>We can therefore construct the witness one bit at a time, using polynomially many polynomial-time queries.</p>
+<p><strong>Proof \((\Leftarrow)\).</strong> In 1978, <a href="https://www.sciencedirect.com/science/article/pii/0022000078900442">Manders and Adleman</a> established that deciding whether</p>
+<div class="math-display">\[ax^2+by=c\]</div>
+<p>has nonnegative integer solutions is NP-complete.</p>
+<p>I converted this into a <strong>single fixed quartic polynomial with 27 unknowns</strong>, using Cantor pairing, four-square representations and quadratic decomposition.</p>
+<p>Its associated language belongs to \(D^h\).</p>
+<p>Consequently, if \(D^h=D^h_{\mathrm{FP}}\), this NP-complete language has a polynomial-time witness generator, implying \(\mathrm P=\mathrm{NP}\). \(\square\)</p>
+<h4>2. Progress on your original conjecture</h4>
+<p>For the stronger characterization</p>
+<div class="math-display">\[\boxed{\mathrm P\stackrel{?}{=}D^h_{\mathrm{FP}}}\]</div>
+<p>I obtained the following results, taking the relevant constructions in <a href="https://hexagonmath.org/2612.01309v1">Ganz's preprint</a> as given.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Additional assumption or relaxation</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Integer factoring belongs to FP</td><td>Equality holds</td></tr>
+<tr><td>Polynomial-logarithmic bound on prime gaps</td><td>Equality holds</td></tr>
+<tr><td>Allow \(O(\log L)\) variables, where \(L\) is input bit length</td><td>Exact characterization of P</td></tr>
+<tr><td>Allow zero-error randomized witness generation in expected polynomial time</td><td>Exact characterization of ZPP</td></tr>
+<tr><td>Allow randomized witness generation with success probability at least \(1/2\)</td><td>Exact characterization of RP</td></tr>
+</tbody>
+</table>
+</div>
+<p>The prime-gap connection is particularly interesting.</p>
+<p>Suppose every sufficiently large integer \(n\) has a prime \(p\le n\) satisfying</p>
+<div class="math-display">\[n-p=O((\log n)^c)\]</div>
+<p>for some fixed constant \(c\).</p>
+<p>Then we can deterministically find such a prime in polynomial time, represent \(p\) as four squares using <a href="https://sites.math.rutgers.edu/~bumby/squares1.pdf">Bumby's algorithm</a>, and represent the small remainder \(n-p\) as four squares by brute force.</p>
+<p>Consequently, we obtain a deterministic polynomial-time construction of</p>
+<div class="math-display">\[n=x_1^2+\cdots+x_8^2.\]</div>
+<p>That would resolve the nonnegativity problem and complete our proposed proof.</p>
+<h4>3. The remaining obstacle</h4>
+<p>Everything comes down to finding <strong>one fixed polynomial</strong> \(H\) satisfying</p>
+<div class="math-display">\[x\geq0
+\iff
+\exists\mathbf y\in\mathbb Z^k:
+H(x,\mathbf y)=0\]</div>
+<p>with deterministically polynomial-time constructible witnesses.</p>
+<p>I've established why this condition is necessary and, subject to the recent preprint's constructions, sufficient.</p>
+<p>We have considerable freedom here. \(H\) can have arbitrarily many fixed variables, arbitrarily high fixed degree, and need not involve squares at all.</p>
+<p><strong>Finding such a polynomial is where I would concentrate further research.</strong> It isolates a surprisingly elementary number-theoretic problem underlying the proposed characterization of P.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidecolumn">&nbsp;</div>
+    </div>
+
+    <div class="footer">
+  <div class="main">
+    <div style="display: flex; width: 50%">
+      <table>
+        <tr>
+          <td><a href="../../">Blog Home</a></td>
+          <td><a href="../../">Recent Posts</a></td>
+          <td><a href="../../search.html">Search Posts</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://www.aidantevans.com">About Me</a></td>
+          <td><a href="../../selected.html">Selected Posts</a></td>
+        </tr>
+        <tr>
+          <td><a href="../../rss.xml">RSS Feed</a></td>
+          <td><a href="../../all.html">All Posts</a></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+  </body>
+</html>

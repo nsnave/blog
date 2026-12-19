@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="I stumbled upon two AI preprints claiming proofs of a 1976 conjecture of Adleman and Manders suggesting that NP is equal to all Diophantine sets with polynomial sized witnesses: i.e., D = NP. This provides a fascinating perspective to understand computation and connects NP to Hilbert's 10th problem." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Post 8: The Diophantine Formulation of NP</title>
+    <link rel="stylesheet" type="text/css" href="../css/main.css" />
+    <link rel="stylesheet" type="text/css" href="../css/post-columns.css" />
+    <!-- Google tag (gtag.js) -->
+<script
+  async
+  src="https://www.googletagmanager.com/gtag/js?id=G-E0MC4XFWK3"
+></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+
+  gtag("config", "G-E0MC4XFWK3");
+</script>
+
+<!-- Katex -->
+<link rel="stylesheet" href="/katex.min.css" />
+<script defer src="/katex.min.js"></script>
+<script
+  defer
+  src="/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body);"
+></script>
+
+<!-- RSS -->
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title="RSS Feed"
+  href="/rss.xml"
+/>
+
+  </head>
+  <body>
+    <div class="header">
+  <div class="main">
+    <div style="display: flex; width: 100%">
+      <table>
+        <tr>
+          <td>
+            <a href="../" class="title"><h1>Ramblings</h1></a>
+          </td>
+          <td><div style="width: 0px"></div></td>
+          <td>
+            <br />
+            <i
+              >A Blog By
+              <a href="https://www.aidantevans.com">Aidan T. Evans</a></i
+            >
+          </td>
+        </tr>
+      </table>
+    </div>
+    <!--
+    <div style="display: flex; width: 50%; justify-content: right">
+      <table style="height: 100%">
+        <tr>
+          <td>
+            <img style="height: 60px" src="../media/sleep-logo.png" />
+          </td>
+        </tr>
+      </table>
+    </div>
+    -->
+  </div>
+
+  <div class="bar">
+    <span class="title-span">
+      <a href="../" class="sp-link" style="">
+        <b>Recent Posts</b>
+      </a>
+    </span>
+    <span class="title-span">
+      <a href="../selected.html" class="sp-link" style="">
+        <b>Selected Posts</b>
+      </a>
+    </span>
+    <span class="title-span">
+      <a href="../all.html" class="sp-link" style="">
+        <b>All Posts</b>
+      </a>
+    </span>
+    <span class="title-span">
+      <a href="../search.html" class="sp-link" style="">
+        <b>Search Posts</b>
+      </a>
+    </span>
+  </div>
+</div>
+
+
+    <div class="row">
+      <div class="sidecolumn">&nbsp;</div>
+
+      <div class="centercolumn">
+        <div class="card">
+          <h2>The Diophantine Formulation of NP</h2>
+          <span style="color: dimgray"
+            ><h4>Post 8 | <i>December 19, 2026</i></h4></span
+          >
+          
+          <p>I stumbled upon two AI preprints claiming proofs of a 1976 conjecture of Adleman and Manders suggesting that NP is equal to all Diophantine sets with polynomial sized witnesses: i.e., D = NP. This provides a fascinating perspective to understand computation and connects NP to Hilbert's 10th problem.</p>
+          <hr />
+          <p>
+  Earlier this month, two preprints (<a href="https://hexagonmath.org/2612.00279v1">Dec 3</a>; <a href="https://hexagonmath.org/2612.01309v1">Dec 12</a>) were uploaded to Hexagon claiming proofs of a fundamental conjecture in the study of "diophantine complexity", which looked at complexity classes through a lens similar to Hilbert's 10th problem.
+</p>
+
+<p>
+  The 1970 DPRM (Davis–Putnam–Robinson–Matiyasevich) theorem gave a negative answer to Hilbert's 10th problem by proving that the recursively enumerable sets are exactly those definable by solutions to integer polynomials, i.e., the Diophantine sets. Specifically, it was proved that \(K\) is a recursively enumerable set of natural numbers iff there exists a polynomial \(p \in \mathbb{Z}[x,z_1,\dots,z_m]\) such that \[
+   n \in K \text{ iff } \exists z_1 \dots z_m \in \mathbb{Z}^m \mid p(n,z_1, \dots, z_m) = 0.
+\]
+</p>
+
+<p>
+  In 1976, <a href="#adleman1976diophantine">Leonard Adleman and Kenneth Manders</a> then defined the class of Diophantine sets with polynomial-sized witnesses. All those sets which can be defined using a polynomial like above but with the restraint the each \(z_i\) has a polynomial-sized binary encoding with respect to the binary encoding size of \(n\). They called this class \(D\) and showed that it was a subset of NP. They also conjecture that \(D = NP\).
+</p>
+
+<p>
+  Now, as of this month, we have now have two proposed proofs of it! Moreover, the preprints give a stronger claim too: \(D^h = D = NP\). Here, \(D^h\) is the "honest" version of \(D\). It requires that not only each \(z_i\) be of polynomial size but that any solution to the witnessing polynomial also be of polynomial size. For \(n \in \mathbb{N}\), let \(w_n\) be its binary encoding. Let \(N \subseteq \mathbb{N}\).
+In full, we get that a language \(L = \{w_n \mid n \in N\}\) is in NP if and only if there exists a polynomial \(p \in \mathbb{Z}[x,z_1, \dots, z_m]\) such that \[
+     w_n \in L \text{ iff } \exists z_1 \dots z_m \mathbb{Z}^m \mid p(n, z_1, \dots, z_m) = 0
+\] and for every \(z_1, \dots, z_m \mathbb{Z}^m\) such that \(p(n, z_1, \dots, z_m) = 0\),  \(|w_{z_i}| = O(|w_n|^c)\) for some \(c\).
+</p>
+
+<p>
+  A natural next question is then "What about P?" Is there a Diophantine analog to P here? In 2003, <a href="#lipmaa2003diophantine">Lipmaa</a> gave one definition for such in terms of efficient witness construction called PD. In this case, PD was defined as those languages for which there exists an efficient algorithm that produces the witnesses that a integer polynomial checks. For Limaa, "efficient", however, means <i>probabilistic</i> polynomial time. Therefore, PD serves better as an analog to either ZPP or RP than P as the paper proposes.
+</p>
+
+<p>
+  Nevertheless, we can still ask the question of what languages can be defined using a Diophantine equation for which the witnesses can be constructed in <i>deterministic</i> polynomial time. Call this class \(D_{FP}\). Clearly, \(D_{FP} \subseteq P\) because the witnesses are generated in polynomial time by definition of \(D_{FP}\) and then evaluated on the polynomial because the polynomial is fixed. However, from some preliminary investigations, i.e., prompting ChatGPT (<a href="../chats/diophantine1/Diophantine-chat-Dh-NP-to-prime-gaps.html">see chat excerpt</a> from Astra 6.3), the converse seems much trickier. In fact, whether every language in P can be put into this Diophantine form with an efficient witness may tie deeply to some question on prime numbers: e.g., it seems that if for every sufficiently large \(n \in \mathbb{N}\), there is a prime \(p \leq n\) such that \[n - p = O(\log^c(n))\] for some constant \(c\), then \(P = D_{FP}\).
+</p>
+
+<p>
+  This also makes me wonder whether we can get a characterization of P or NL in terms of more restricted polynomials. We have something similar in descriptive complexity theory. Fagin's theorem characterizes NP using existential second-order (ESO) logic, and Grädel's theorems characterizes P using ESO-Horn logic and NL using ESO-Krom logic. In other words, we get P and NL as restricted forms of NP's characterization. Thus, I'd be interested to see whether we can control the languages accepted by restricting the polynomials acting as verifiers.
+</p>
+
+<p>
+  --Aidan
+</p>
+
+
+
+
+
+          <br />
+          <p><table style="font-family: cm-serif, 'Times New Roman', Times, serif">
+
+<tr valign="top">
+<td align="right" class="bibtexnumber">
+[<a name="adleman1976diophantine">1</a>]
+</td>
+<td class="bibtexitem">
+Leonard Adleman and Kenneth Manders.
+ Diophantine complexity.
+ In <em>17th Annual Symposium on Foundations of Computer Science
+  (sfcs 1976)</em>, pages 81--88. IEEE, 1976.
+
+</td>
+</tr>
+
+
+<tr valign="top">
+<td align="right" class="bibtexnumber">
+[<a name="lipmaa2003diophantine">2</a>]
+</td>
+<td class="bibtexitem">
+Helger Lipmaa.
+ On diophantine complexity and statistical zero-knowledge arguments.
+ In <em>International Conference on the Theory and Application of
+  Cryptology and Information Security</em>, pages 398--415. Springer, 2003.
+
+</td>
+</tr>
+</table></p><br>
+          <script
+  src="https://giscus.app/client.js"
+  data-repo="nsnave/blog"
+  data-repo-id="R_kgDOHeIVuw"
+  data-category="Announcements"
+  data-category-id="DIC_kwDOHeIVu84CPkBc"
+  data-mapping="title"
+  data-reactions-enabled="0"
+  data-emit-metadata="0"
+  data-input-position="bottom"
+  data-theme="light"
+  data-lang="en"
+  data-loading="lazy"
+  crossorigin="anonymous"
+  async
+></script>
+
+        </div>
+      </div>
+
+      <div class="sidecolumn">&nbsp;</div>
+    </div>
+
+    <div class="footer">
+  <div class="main">
+    <div style="display: flex; width: 50%">
+      <table>
+        <tr>
+          <td><a href="../">Blog Home</a></td>
+          <td><a href="../">Recent Posts</a></td>
+          <td><a href="../search.html">Search Posts</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://www.aidantevans.com">About Me</a></td>
+          <td><a href="../selected.html">Selected Posts</a></td>
+        </tr>
+        <tr>
+          <td><a href="../rss.xml">RSS Feed</a></td>
+          <td><a href="../all.html">All Posts</a></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+  </body>
+</html>
